@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fubi Platform</title>
+</head>
+<body>
+  <h1>Fubi Game + Video Generator</h1>
+  <input id="prompt" type="text" placeholder="Enter prompt" />
+  <button onclick="generateGame()">Generate Game</button>
+  <button onclick="generateVideo()">Generate Video</button>
+  <pre id="output"></pre>
+
+  <script>
+    async function generateGame() {
+      const prompt = document.getElementById('prompt').value;
+      const res = await fetch('http://localhost:5000/generate/game', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({prompt})
+      });
+      const data = await res.json();
+      document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function generateVideo() {
+      const prompt = document.getElementById('prompt').value;
+      const res = await fetch('http://localhost:5000/generate/video', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({prompt})
+      });
+      const data = await res.json();
+      document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
